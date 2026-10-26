@@ -2,6 +2,10 @@
 
 **Lab 5:** LVM Storage Management, Samba File Sharing, and `rsync` Backup Automation**Platforms:** Ubuntu Server 24.04 LTS + Windows Server 2022**Purpose:** Store and label screenshots for every major Lab 5 step, including executed commands, configuration files, verification results, restore evidence, and required worksheet evidence.
 
+> **Screenshot rule:** Capture the **command/configuration and its result in the same screenshot whenever possible**. Do not crop away the terminal prompt, File Explorer path, service status, mount path, or other context needed to verify what was done.
+>
+> **Recommended folder:** Save images in a `screenshots/` folder beside this Markdown file using the filenames shown below.
+
 ---
 
 # STEP 1 — Add and Confirm the Second Virtual Disk
@@ -653,6 +657,32 @@ ls -l /mnt/backup/
 - Backup directory exists under `/mnt/backup`
 
 This belongs in **Worksheet Section 6**.
+
+---
+
+## 7.3.1 Add `sysadmin` to the `developers` Group
+
+Because `/mnt/data` is owned by `m.cruz:developers` with group-write permissions, the `sysadmin` account must also belong to the `developers` group so the backup script can read the Samba share contents.
+
+Run:
+
+```bash
+sudo usermod -aG developers sysadmin
+newgrp developers
+```
+
+Verify:
+
+```bash
+id sysadmin
+```
+
+**What must be visible:**
+
+- `sysadmin` is listed as a member of `developers`
+- The new group membership is active before rerunning the backup script
+
+> This keeps the backup job running under `sysadmin`, as required by the lab, while allowing it to access `/mnt/data`.
 
 ---
 
